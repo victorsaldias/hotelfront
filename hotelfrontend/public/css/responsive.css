@@ -1,0 +1,288 @@
+/* ===================================================
+   RESPONSIVE – CELULAR (MÁX 768PX)
+   =================================================== */
+@media (max-width: 768px) {
+
+    /* =======================================
+       FIX GLOBAL – EVITA SCROLL INFINITO
+    ======================================= */
+    html, body {
+        overflow-x: hidden !important;
+    }
+
+    /* ---------------------------------------------------
+        HAMBURGUESA / TOPBAR
+    --------------------------------------------------- */
+    .btn-menu {
+        font-size: 26px;
+        padding: 6px 10px;
+        display: block !important;
+        color: #111 !important;
+        cursor: pointer;
+    }
+
+    .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        background: #F9F8F6 !important;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+    .topbar h2 {
+        font-size: 18px !important;
+        margin-left: -10px !important;
+        text-align: center;
+        flex-grow: 1;
+    }
+
+    #perfilNombreHeader,
+    #adminName,
+    #recepName {
+        display: none !important;
+    }
+
+
+    /* =======================================
+       LAYOUT GENERAL
+    ======================================= */
+    .layout {
+        display: block !important;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    
+    /* =======================================
+       SIDEBAR
+    ======================================= */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 210px !important;
+        max-width: 210px;
+        height: 100vh;
+        background: #111;
+        padding: 25px 20px;
+        transform: translateX(-100%);
+        transition: 0.3s ease-in-out;
+        z-index: 2000;
+        overflow-y: auto;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .overlay-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.55);
+        z-index: 1500;
+        display: none;
+    }
+
+    .overlay-menu.active {
+        display: block;
+    }
+
+
+    /* =======================================
+       CONTENIDO PRINCIPAL
+    ======================================= */
+    .content {
+        padding: 15px !important;
+        width: 100% !important;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+  
+    /* =======================================
+       INPUTS + BOTONES
+    ======================================= */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+
+    button,
+    .btn-save,
+    .btn-cancel,
+    .btn-add {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    
+    /* =======================================
+       PERFIL
+    ======================================= */
+    .perfil-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .perfil-card {
+        width: 100%;
+        max-width: 95%;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .perfil-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+    }
+
+    .perfil-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+
+    /* =======================================
+       TABLAS – FIX SCROLL INFINITO
+    ======================================= */
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        padding: 0 !important;
+
+        /* evita que el contenedor cree ancho extra */
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    table,
+    .tabla {
+        width: 100%;
+
+        /* Antes era min-width 750px → CAUSABA scroll infinito */
+        min-width: 100%;
+        table-layout: auto; /* permite ajustar contenido */
+
+        font-size: 13px;
+        border-collapse: collapse;
+    }
+
+    table th,
+    table td,
+    .tabla th,
+    .tabla td {
+        padding: 8px 4px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+
+    /* =======================================
+       TITULOS
+    ======================================= */
+    h3,
+    .perfil-card h3,
+    .report-card h3,
+    .table-container h3 {
+        font-size: 18px !important;
+        margin-bottom: 12px;
+    }
+
+    h4 {
+        font-size: 16px !important;
+    }
+
+   
+    /* =======================================
+       FORMULARIOS
+    ======================================= */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+    }
+
+}
+
+/* =========================================
+   FIX REAL – BOTONES DE ACCIÓN DESAPARECEN
+========================================= */
+@media (max-width: 768px) {
+
+    /* 1. El contenedor DEBE permitir scroll horizontal */
+    .table-container {
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+        display: block; /* FORZADO */
+    }
+
+    /* 2. La tabla debe ser MÁS ancha que el contenedor (para que el scroll funcione) */
+    table,
+    .tabla {
+        min-width: 700px !important; /* Ajuste seguro */
+        width: auto !important;
+        table-layout: auto !important;
+        overflow-x: auto;
+    }
+
+    /* 3. Las celdas no pueden forzar ancho infinito */
+    .tabla th,
+    .tabla td {
+        white-space: nowrap !important;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    /* 4. Nunca ocultar scroll horizontal aquí */
+    .content {
+        overflow-x: visible !important;
+    }
+}
+@media (max-width: 768px) {
+
+    .acciones {
+        min-width: 85px !important; /* espacio para editar + borrar */
+        white-space: nowrap !important;
+        text-align: center !important;
+    }
+
+    .btn-edit,
+    .btn-delete {
+        width: 32px !important;
+        height: 32px !important;
+        padding: 6px !important;
+        border-radius: 6px;
+    }
+
+    .btn-edit i,
+    .btn-delete i {
+        font-size: 16px !important;
+    }
+
+    .tabla {
+        min-width: 650px !important; /* evita que se rompa */
+    }
+
+    .table-container {
+        overflow-x: auto !important;
+    }
+}

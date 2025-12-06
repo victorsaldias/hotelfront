@@ -1,0 +1,247 @@
+/* ========================================
+   ADMIN.CSS
+======================================== */
+
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    background: #F9F8F6;
+}
+
+/* El layout no debe permitir overflow horizontal */
+.layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ============================
+   SIDEBAR
+============================ */
+.sidebar {
+    width: 240px;
+    background: #111;
+    color: white;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #2c2c2c;
+}
+
+.sidebar-title {
+    color: #E9AD28;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+}
+
+.menu li {
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    color: #eee;
+}
+
+.menu li i {
+    color: #E9AD28;
+}
+
+.menu li:hover,
+.menu li.active {
+    background: #E9AD28;
+    color: #111;
+}
+
+.menu li.active i {
+    color: #111;
+}
+
+/* ============================
+   CONTENT
+============================ */
+.content {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    overflow-x: hidden; /* FIX scroll horizontal */
+    box-sizing: border-box;
+}
+
+.topbar {
+    background: #ffffff;
+    color: #1d1c1c;
+    padding: 18px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+/* Ocultar botón hamburguesa en escritorio */
+.btn-menu {
+    display: none !important;
+}
+
+/* ============================
+   TARJETAS
+============================ */
+.card-aseo {
+    background: #ffffff;
+    padding: 18px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #e2e2e2;
+}
+
+.card-aseo p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.btn-limpiar {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    background: #E9AD28;
+    border: none;
+    color: #111;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ============================
+   REPORTES
+============================ */
+.report-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.report-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: .3s;
+    cursor: pointer;
+    text-align: center;
+}
+
+.report-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.report-card i {
+    font-size: 50px;
+    color: #d8c04c;
+    margin-bottom: 15px;
+}
+
+.report-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.report-desc {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.btn-report {
+    background: #d8c04c;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-report:hover {
+    background: #c0aa42;
+}
+
+.period-buttons {
+    display: flex;
+    justify-content: space-between;  /* izquierda — derecha */
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.left-buttons button {
+    margin-right: 8px;
+}
+
+.right-buttons button {
+    margin-left: 8px;
+}
+
+/* Botones de período: diseño mejorado */
+.period-btn {
+    background: #e7e7e7;
+    border: 1px solid #c5c5c5;
+    color: #333;
+    padding: 8px 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.period-btn:hover {
+    background: #d5d5d5;
+}
+
+/* Botón verde PDF */
+.btn-exportar {
+    background: #1ec863;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-exportar:hover {
+    background: #17a64f;
+}
+
+/* Botón Mostrar Tabla / Mostrar Gráfico */
+.btn-toggle-vista {
+    background: #ffae00;
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-toggle-vista:hover {
+    background: #ffcb4d;
+}
